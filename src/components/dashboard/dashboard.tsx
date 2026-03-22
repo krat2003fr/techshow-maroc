@@ -52,27 +52,27 @@ const quickActions = {
 const stats = {
   TECHNICIAN: [
     { label: 'Missions terminées', value: '24', icon: CheckCircle, color: 'text-green-600' },
-    { label: 'Candidatures en cours', value: '3', icon: Clock, color: 'text-amber-600' },
-    { label: 'Note moyenne', value: '4.9', icon: Star, color: 'text-amber-500' },
+    { label: 'Candidatures en cours', value: '3', icon: Clock, color: 'text-orange-600' },
+    { label: 'Note moyenne', value: '4.9', icon: Star, color: 'text-orange-500' },
     { label: 'Vues du profil', value: '156', icon: TrendingUp, color: 'text-blue-600' },
   ],
   AGENCY: [
-    { label: 'Missions publiées', value: '12', icon: Briefcase, color: 'text-amber-600' },
+    { label: 'Missions publiées', value: '12', icon: Briefcase, color: 'text-orange-600' },
     { label: 'Techniciens recrutés', value: '45', icon: Users, color: 'text-green-600' },
     { label: 'Candidatures reçues', value: '28', icon: FileText, color: 'text-blue-600' },
-    { label: 'Note moyenne', value: '4.8', icon: Star, color: 'text-amber-500' },
+    { label: 'Note moyenne', value: '4.8', icon: Star, color: 'text-orange-500' },
   ],
   ORGANIZER: [
     { label: 'Événements créés', value: '8', icon: Calendar, color: 'text-purple-600' },
     { label: 'Équipes formées', value: '15', icon: Users, color: 'text-green-600' },
-    { label: 'Missions actives', value: '3', icon: Briefcase, color: 'text-amber-600' },
+    { label: 'Missions actives', value: '3', icon: Briefcase, color: 'text-orange-600' },
     { label: 'Budget optimisé', value: '-15%', icon: TrendingUp, color: 'text-blue-600' },
   ],
   PROVIDER: [
-    { label: 'Matériels proposés', value: '32', icon: FileText, color: 'text-amber-600' },
+    { label: 'Matériels proposés', value: '32', icon: FileText, color: 'text-orange-600' },
     { label: 'Locations ce mois', value: '18', icon: CheckCircle, color: 'text-green-600' },
     { label: 'Demandes reçues', value: '7', icon: Bell, color: 'text-blue-600' },
-    { label: 'Note moyenne', value: '4.7', icon: Star, color: 'text-amber-500' },
+    { label: 'Note moyenne', value: '4.7', icon: Star, color: 'text-orange-500' },
   ],
 }
 
@@ -123,7 +123,7 @@ export function Dashboard() {
           <div className="flex items-center gap-4">
             <Avatar className="h-16 w-16 border-4 border-background shadow-lg">
               <AvatarImage src={user.avatar} alt={user.name} />
-              <AvatarFallback className="text-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white">
+              <AvatarFallback className="text-xl bg-gradient-to-br from-orange-500 to-red-600 text-white">
                 {getInitials(user.name)}
               </AvatarFallback>
             </Avatar>
@@ -179,8 +179,8 @@ export function Dashboard() {
                       asChild
                     >
                       <Link href={action.href}>
-                        <div className="p-2 rounded-lg bg-amber-100">
-                          <action.icon className="h-4 w-4 text-amber-600" />
+                        <div className="p-2 rounded-lg bg-orange-100">
+                          <action.icon className="h-4 w-4 text-orange-600" />
                         </div>
                         <span>{action.label}</span>
                       </Link>
@@ -229,10 +229,10 @@ export function Dashboard() {
           {/* Right Sidebar */}
           <div className="space-y-6">
             {/* Profile Completion */}
-            <Card className="border-amber-200 bg-amber-50/50">
+            <Card className="border-orange-200 bg-orange-50/50">
               <CardHeader className="pb-2">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Star className="h-4 w-4 text-amber-500" />
+                  <Star className="h-4 w-4 text-orange-500" />
                   Complétude du profil
                 </CardTitle>
               </CardHeader>
@@ -240,10 +240,10 @@ export function Dashboard() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-sm">
                     <span>Votre profil est complet à</span>
-                    <span className="font-bold text-amber-600">75%</span>
+                    <span className="font-bold text-orange-600">75%</span>
                   </div>
                   <div className="w-full bg-muted rounded-full h-2">
-                    <div className="bg-gradient-to-r from-amber-500 to-orange-500 h-2 rounded-full" style={{ width: '75%' }} />
+                    <div className="bg-gradient-to-r from-orange-500 to-red-500 h-2 rounded-full" style={{ width: '75%' }} />
                   </div>
                   <p className="text-xs text-muted-foreground">
                     Ajoutez vos compétences et votre portfolio pour améliorer votre visibilité.
@@ -293,7 +293,7 @@ export function Dashboard() {
                   ].map((msg, index) => (
                     <div key={index} className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted cursor-pointer">
                       <Avatar className="h-8 w-8">
-                        <AvatarFallback className="text-xs bg-gradient-to-br from-amber-500 to-orange-600 text-white">
+                        <AvatarFallback className="text-xs bg-gradient-to-br from-orange-500 to-red-600 text-white">
                           {msg.name.slice(0, 2)}
                         </AvatarFallback>
                       </Avatar>

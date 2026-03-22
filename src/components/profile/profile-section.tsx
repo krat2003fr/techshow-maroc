@@ -108,7 +108,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
                 <div className="relative">
                   <Avatar className="h-24 w-24 border-4 border-background shadow-lg">
                     <AvatarImage src={user.avatar} />
-                    <AvatarFallback className="text-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white">
+                    <AvatarFallback className="text-2xl bg-gradient-to-br from-orange-500 to-red-600 text-white">
                       {getInitials(profile.name)}
                     </AvatarFallback>
                   </Avatar>
@@ -133,7 +133,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
 
                 <div className="flex items-center gap-2 mt-2">
                   <div className="flex items-center gap-1">
-                    <Star className="h-4 w-4 fill-amber-500 text-amber-500" />
+                    <Star className="h-4 w-4 fill-orange-500 text-orange-500" />
                     <span className="font-semibold">4.9</span>
                   </div>
                   <span className="text-muted-foreground text-sm">(24 avis)</span>
@@ -166,7 +166,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
                 <div className="w-full">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-sm text-muted-foreground">Tarif journalier</span>
-                    <span className="font-bold text-amber-600">{profile.dailyRate} MAD</span>
+                    <span className="font-bold text-orange-600">{profile.dailyRate} MAD</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">Expérience</span>
@@ -176,7 +176,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
 
                 {!isEditing ? (
                   <Button
-                    className="w-full mt-6 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700"
+                    className="w-full mt-6 bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700"
                     onClick={() => setIsEditing(true)}
                   >
                     <Edit2 className="h-4 w-4 mr-2" />
@@ -192,7 +192,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
                       Annuler
                     </Button>
                     <Button
-                      className="flex-1 bg-gradient-to-r from-amber-500 to-orange-600"
+                      className="flex-1 bg-gradient-to-r from-orange-500 to-red-600"
                       onClick={handleSave}
                     >
                       <Save className="h-4 w-4 mr-2" />
@@ -315,8 +315,8 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
                     { title: 'Électricien Scène', company: 'Olympia Casablanca', year: '2021', description: 'Installations et maintenance' },
                   ].map((exp, index) => (
                     <div key={index} className="flex gap-4 pb-4 border-b last:border-0 last:pb-0">
-                      <div className="p-2 rounded-lg bg-amber-100 h-fit">
-                        <Briefcase className="h-4 w-4 text-amber-600" />
+                      <div className="p-2 rounded-lg bg-orange-100 h-fit">
+                        <Briefcase className="h-4 w-4 text-orange-600" />
                       </div>
                       <div>
                         <h4 className="font-semibold">{exp.title}</h4>
@@ -355,7 +355,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
                         key={index}
                         className="aspect-video rounded-lg bg-gradient-to-br from-amber-100 to-orange-100 flex flex-col items-center justify-center cursor-pointer hover:shadow-md transition-shadow"
                       >
-                        <Camera className="h-8 w-8 text-amber-600 mb-2" />
+                        <Camera className="h-8 w-8 text-orange-600 mb-2" />
                         <p className="text-sm font-medium text-center px-2">{item.title}</p>
                         <p className="text-xs text-muted-foreground">{item.type}</p>
                       </div>
@@ -381,7 +381,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
                           <Avatar className="h-8 w-8">
-                            <AvatarFallback className="bg-gradient-to-br from-amber-500 to-orange-600 text-white text-xs">
+                            <AvatarFallback className="bg-gradient-to-br from-orange-500 to-red-600 text-white text-xs">
                               {review.name.slice(0, 2)}
                             </AvatarFallback>
                           </Avatar>
@@ -394,7 +394,7 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
                           {[...Array(5)].map((_, i) => (
                             <Star
                               key={i}
-                              className={`h-4 w-4 ${i < review.rating ? 'fill-amber-500 text-amber-500' : 'text-gray-300'}`}
+                              className={`h-4 w-4 ${i < review.rating ? 'fill-orange-500 text-orange-500' : 'text-gray-300'}`}
                             />
                           ))}
                         </div>
@@ -427,13 +427,13 @@ export function ProfileSection({ userId }: ProfileSectionProps) {
                       </div>
                     </div>
                     
-                    <div className="p-4 rounded-lg bg-amber-50 border border-amber-200">
+                    <div className="p-4 rounded-lg bg-orange-50 border border-orange-200">
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-medium text-amber-800">Mission prévue</p>
-                          <p className="text-sm text-amber-600">1 - 3 Juin 2024 • Concert Olympia</p>
+                          <p className="font-medium text-orange-800">Mission prévue</p>
+                          <p className="text-sm text-orange-600">1 - 3 Juin 2024 • Concert Olympia</p>
                         </div>
-                        <Badge className="bg-amber-500">Réservé</Badge>
+                        <Badge className="bg-orange-500">Réservé</Badge>
                       </div>
                     </div>
 

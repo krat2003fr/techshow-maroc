@@ -11,13 +11,13 @@ const footerLinks = {
     { name: 'Organisateurs', href: '#' },
   ],
   resources: [
-    { name: 'Centre d\'aide', href: '#' },
+    { name: "Centre d'aide", href: '#' },
     { name: 'Blog', href: '#' },
     { name: 'Guides', href: '#' },
     { name: 'FAQ', href: '#' },
   ],
   legal: [
-    { name: 'Conditions d\'utilisation', href: '#' },
+    { name: "Conditions d'utilisation", href: '#' },
     { name: 'Politique de confidentialité', href: '#' },
     { name: 'Mentions légales', href: '#' },
   ],
@@ -31,45 +31,51 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-muted/30 border-t">
+    <footer className="bg-zinc-950 border-t border-zinc-800">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500 to-orange-600">
+            <Link href="/" className="flex items-center gap-2 mb-4 group">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-orange-500 to-red-600 shadow-lg shadow-orange-500/25 group-hover:shadow-orange-500/40 transition-shadow">
                 <Sparkles className="h-6 w-6 text-white" />
               </div>
-              <span className="text-xl font-bold text-foreground">TechShow</span>
+              <span className="text-xl font-bold text-white">TechShow</span>
             </Link>
-            <p className="text-muted-foreground mb-4 max-w-sm">
+            <p className="text-zinc-400 mb-6 max-w-sm leading-relaxed">
               La première plateforme de mise en relation entre les techniciens du spectacle et les professionnels de l'événementiel au Maroc.
             </p>
-            <div className="space-y-2 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4" />
-                <span>contact@techshow.ma</span>
+            <div className="space-y-3 text-sm text-zinc-400">
+              <div className="flex items-center gap-2 group">
+                <div className="p-2 rounded-lg bg-zinc-900 group-hover:bg-orange-500/20 transition-colors">
+                  <Mail className="h-4 w-4 text-orange-400" />
+                </div>
+                <span className="group-hover:text-white transition-colors">contact@techshow.ma</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Phone className="h-4 w-4" />
-                <span>+212 5XX XX XX XX</span>
+              <div className="flex items-center gap-2 group">
+                <div className="p-2 rounded-lg bg-zinc-900 group-hover:bg-orange-500/20 transition-colors">
+                  <Phone className="h-4 w-4 text-orange-400" />
+                </div>
+                <span className="group-hover:text-white transition-colors">+212 5XX XX XX XX</span>
               </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4" />
-                <span>Casablanca, Maroc</span>
+              <div className="flex items-center gap-2 group">
+                <div className="p-2 rounded-lg bg-zinc-900 group-hover:bg-orange-500/20 transition-colors">
+                  <MapPin className="h-4 w-4 text-orange-400" />
+                </div>
+                <span className="group-hover:text-white transition-colors">Casablanca, Maroc</span>
               </div>
             </div>
           </div>
 
           {/* Platform Links */}
           <div>
-            <h3 className="font-semibold mb-4">Plateforme</h3>
-            <ul className="space-y-2">
+            <h3 className="font-semibold text-white mb-4">Plateforme</h3>
+            <ul className="space-y-3">
               {footerLinks.platform.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-sm text-zinc-400 hover:text-orange-400 transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -80,13 +86,13 @@ export function Footer() {
 
           {/* Resources Links */}
           <div>
-            <h3 className="font-semibold mb-4">Ressources</h3>
-            <ul className="space-y-2">
+            <h3 className="font-semibold text-white mb-4">Ressources</h3>
+            <ul className="space-y-3">
               {footerLinks.resources.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-sm text-zinc-400 hover:text-orange-400 transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -97,13 +103,13 @@ export function Footer() {
 
           {/* Legal Links */}
           <div>
-            <h3 className="font-semibold mb-4">Légal</h3>
-            <ul className="space-y-2">
+            <h3 className="font-semibold text-white mb-4">Légal</h3>
+            <ul className="space-y-3">
               {footerLinks.legal.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-sm text-zinc-400 hover:text-orange-400 transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -114,16 +120,17 @@ export function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="mt-12 pt-8 border-t flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">
-            © 2024 TechShow. Tous droits réservés.
+        <div className="mt-12 pt-8 border-t border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-zinc-500">
+            © 2024 TechShow. Tous droits réservés.{' '}
+            <span className="text-orange-400">Fait avec ❤️ au Maroc</span>
           </p>
           <div className="flex items-center gap-4">
             {socialLinks.map((social) => (
               <Link
                 key={social.name}
                 href={social.href}
-                className="text-muted-foreground hover:text-foreground transition-colors"
+                className="p-2 rounded-lg bg-zinc-900 text-zinc-400 hover:text-orange-400 hover:bg-zinc-800 transition-all"
               >
                 <social.icon className="h-5 w-5" />
               </Link>

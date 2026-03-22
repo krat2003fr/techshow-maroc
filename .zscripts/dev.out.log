@@ -6492,3 +6492,95 @@ prisma:query INSERT INTO `main`.`TechnicianProfile` (`id`, `userId`, `isAvailabl
  GET / 200 in 14ms (compile: 1971µs, render: 12ms)
  GET / 200 in 10ms (compile: 1661µs, render: 8ms)
  GET / 200 in 14ms (compile: 3ms, render: 11ms)
+ GET / 200 in 76ms (compile: 1963µs, render: 74ms)
+✓ Compiled in 202ms
+✓ Compiled in 132ms
+ GET / 200 in 297ms (compile: 62ms, render: 235ms)
+ GET / 200 in 20ms (compile: 3ms, render: 17ms)
+ GET / 200 in 18ms (compile: 5ms, render: 13ms)
+ GET / 200 in 87ms (compile: 2ms, render: 85ms)
+ GET / 200 in 96ms (compile: 3ms, render: 93ms)
+ GET / 200 in 70ms (compile: 2ms, render: 68ms)
+✓ Compiled in 181ms
+✓ Compiled in 140ms
+✓ Compiled in 167ms
+✓ Compiled in 127ms
+✓ Compiled in 119ms
+✓ Compiled in 109ms
+✓ Compiled in 125ms
+✓ Compiled in 165ms
+✓ Compiled in 117ms
+✓ Compiled in 159ms
+✓ Compiled in 119ms
+✓ Compiled in 119ms
+✓ Compiled in 165ms
+✓ Compiled in 117ms
+✓ Compiled in 126ms
+ GET / 200 in 286ms (compile: 57ms, render: 229ms)
+✓ Compiled in 138ms
+✓ Compiled in 136ms
+✓ Compiled in 126ms
+✓ Compiled in 181ms
+ GET / 200 in 281ms (compile: 58ms, render: 223ms)
+✓ Compiled in 123ms
+✓ Compiled in 144ms
+✓ Compiled in 186ms
+✓ Compiled in 132ms
+ GET / 200 in 278ms (compile: 55ms, render: 223ms)
+✓ Compiled in 126ms
+✓ Compiled in 284ms
+✓ Compiled in 176ms
+ GET / 200 in 314ms (compile: 59ms, render: 255ms)
+✓ Compiled in 185ms
+✓ Compiled in 180ms
+✓ Compiled in 253ms
+✓ Compiled in 133ms
+ GET / 200 in 285ms (compile: 57ms, render: 228ms)
+ GET / 200 in 78ms (compile: 2ms, render: 76ms)
+ GET / 200 in 64ms (compile: 1965µs, render: 62ms)
+ GET / 200 in 65ms (compile: 2ms, render: 63ms)
+ GET / 200 in 63ms (compile: 1971µs, render: 62ms)
+ GET / 200 in 88ms (compile: 4ms, render: 84ms)
+✓ Compiled in 209ms
+✓ Compiled in 194ms
+✓ Compiled in 201ms
+✓ Compiled in 160ms
+✓ Compiled in 113ms
+✓ Compiled in 169ms
+✓ Compiled in 163ms
+✓ Compiled in 168ms
+✓ Compiled in 106ms
+ GET / 200 in 89ms (compile: 59ms, render: 29ms)
+✓ Compiled in 141ms
+ GET / 200 in 287ms (compile: 58ms, render: 229ms)
+ GET / 200 in 84ms (compile: 6ms, render: 78ms)
+✓ Compiled in 182ms
+ GET / 200 in 70ms (compile: 6ms, render: 64ms)
+ GET / 200 in 60ms (compile: 2ms, render: 58ms)
+ GET / 200 in 71ms (compile: 5ms, render: 66ms)
+ GET / 200 in 82ms (compile: 46ms, render: 36ms)
+ GET / 200 in 13ms (compile: 1871µs, render: 11ms)
+ GET / 200 in 17ms (compile: 2ms, render: 15ms)
+ GET / 200 in 12ms (compile: 1699µs, render: 10ms)
+ GET / 200 in 25ms (compile: 3ms, render: 21ms)
+ GET / 200 in 13ms (compile: 1670µs, render: 12ms)
+ GET / 200 in 15ms (compile: 1950µs, render: 13ms)
+ GET / 200 in 18ms (compile: 3ms, render: 16ms)
+ GET / 200 in 15ms (compile: 4ms, render: 11ms)
+ GET / 200 in 13ms (compile: 1683µs, render: 12ms)
+ GET / 200 in 20ms (compile: 2ms, render: 18ms)
+ GET / 200 in 19ms (compile: 2ms, render: 17ms)
+ GET / 200 in 13ms (compile: 1682µs, render: 11ms)
+ GET / 200 in 13ms (compile: 1777µs, render: 11ms)
+ GET / 200 in 14ms (compile: 1714µs, render: 13ms)
+ GET / 200 in 11ms (compile: 1766µs, render: 9ms)
+ GET / 200 in 12ms (compile: 1927µs, render: 10ms)
+ GET / 200 in 12ms (compile: 1940µs, render: 10ms)
+✓ Compiled in 180ms
+✓ Compiled in 123ms
+✓ Compiled in 140ms
+ GET / 200 in 264ms (compile: 48ms, render: 216ms)
+ HEAD /api/download/guide 200 in 195ms (compile: 168ms, render: 27ms)
+ GET / 200 in 150ms (compile: 3ms, render: 148ms)
+ GET / 200 in 81ms (compile: 1973µs, render: 79ms)
+ GET / 200 in 73ms (compile: 5ms, render: 68ms)

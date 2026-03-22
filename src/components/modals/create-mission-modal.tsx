@@ -368,7 +368,7 @@ export function CreateMissionModal({ open, onOpenChange }: CreateMissionModalPro
             <Button
               type="submit"
               disabled={isLoading}
-              className="flex-1 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700"
+              className="flex-1 bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700"
             >
               {isLoading ? (
                 <>
