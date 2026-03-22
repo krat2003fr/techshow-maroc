@@ -1,0 +1,241 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Types d'utilisateurs
+enum UserType {
+  TECHNICIAN
+  AGENCY
+  ORGANIZER
+  PROVIDER
+}
+
+// État des missions
+enum MissionStatus {
+  DRAFT
+  PUBLISHED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+// État des candidatures
+enum ApplicationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+// Utilisateur principal
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  password     String
+  name         String
+  phone        String?
+  city         String?
+  avatar       String?
+  userType     UserType
+  bio          String?
+  isVerified   Boolean    @default(false)
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  // Relations
+  technicianProfile TechnicianProfile?
+  agencyProfile     AgencyProfile?
+  missions          Mission[]           @relation("MissionOwner")
+  applications      Application[]
+  reviews           Review[]            @relation("ReviewsReceived")
+  givenReviews      Review[]            @relation("ReviewsGiven")
+  messages          Message[]
+  conversations     Conversation[]      @relation("ConversationParticipants")
+}
+
+// Profil Technicien
+model TechnicianProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Informations professionnelles
+  title       String?  // Ex: "Chef Électricien", "Régisseur Général"
+  experience  Int?     // Années d'expérience
+  dailyRate   Float?   // Tarif journalier en MAD
+  
+  // Disponibilité
+  isAvailable Boolean  @default(true)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  skills      Skill[]
+  portfolio   PortfolioItem[]
+  availabilities Availability[]
+}
+
+// Compétences
+model Skill {
+  id                String            @id @default(cuid())
+  name              String
+  category          String            // Ex: "Son", "Lumière", "Vidéo", "Structure"
+  technicianId      String
+  technician        TechnicianProfile @relation(fields: [technicianId], references: [id], onDelete: Cascade)
+}
+
+// Portfolio / Réalisations
+model PortfolioItem {
+  id            String            @id @default(cuid())
+  title         String
+  description   String?
+  imageUrl      String?
+  eventDate     DateTime?
+  eventType     String?           // Festival, Concert, Théâtre, etc.
+  technicianId  String
+  technician    TechnicianProfile @relation(fields: [technicianId], references: [id], onDelete: Cascade)
+}
+
+// Disponibilités du technicien
+model Availability {
+  id            String            @id @default(cuid())
+  startDate     DateTime
+  endDate       DateTime
+  isAvailable   Boolean           @default(true)
+  notes         String?
+  technicianId  String
+  technician    TechnicianProfile @relation(fields: [technicianId], references: [id], onDelete: Cascade)
+}
+
+// Profil Agence/Organisateur/Prestataire
+model AgencyProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Informations entreprise
+  companyName String
+  siret       String?
+  website     String?
+  address     String?
+  
+  // Type d'activité
+  activityType String?  // Production, Organisation, Location, etc.
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Missions / Offres d'emploi
+model Mission {
+  id            String         @id @default(cuid())
+  title         String
+  description   String
+  
+  // Lieu et dates
+  location      String
+  city          String
+  startDate     DateTime
+  endDate       DateTime
+  
+  // Rémunération
+  budget        Float?
+  budgetType    String?        // "daily", "fixed", "negotiable"
+  
+  // Détails
+  requiredSkills String?       // JSON array des compétences requises
+  teamSize      Int?
+  accommodation Boolean        @default(false)
+  transport     Boolean        @default(false)
+  meals         Boolean        @default(false)
+  
+  // Statut
+  status        MissionStatus  @default(DRAFT)
+  views         Int            @default(0)
+  
+  // Relations
+  ownerId       String
+  owner         User           @relation("MissionOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  applications  Application[]
+  
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+// Candidatures
+model Application {
+  id          String           @id @default(cuid())
+  message     String?
+  proposedRate Float?
+  status      ApplicationStatus @default(PENDING)
+  
+  // Relations
+  missionId   String
+  mission     Mission          @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+// Avis / Évaluations
+model Review {
+  id          String   @id @default(cuid())
+  rating      Int      // 1-5
+  comment     String?
+  
+  // Relations
+  reviewedId  String
+  reviewed    User     @relation("ReviewsReceived", fields: [reviewedId], references: [id], onDelete: Cascade)
+  reviewerId  String
+  reviewer    User     @relation("ReviewsGiven", fields: [reviewerId], references: [id], onDelete: Cascade)
+  
+  // Contexte
+  missionId   String?
+  
+  createdAt   DateTime @default(now())
+}
+
+// Conversations
+model Conversation {
+  id          String   @id @default(cuid())
+  participants User[]  @relation("ConversationParticipants")
+  messages    Message[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Messages
+model Message {
+  id             String       @id @default(cuid())
+  content        String
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String
+  sender         User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  isRead         Boolean      @default(false)
+  
+  createdAt      DateTime     @default(now())
+}
+
+// Catégories de compétences (pour référence)
+model SkillCategory {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  icon        String?
+  
+  createdAt   DateTime @default(now())
+}
